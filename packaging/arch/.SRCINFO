@@ -1,0 +1,23 @@
+pkgbase = jinn-system-monitor
+	pkgdesc = Animated CPU, RAM and network monitor for the Xfce panel
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/th3n00bc0d3r/Jinn-System-Monitor
+	install = jinn-system-monitor.install
+	arch = any
+	license = MIT
+	depends = xfce4-genmon-plugin
+	depends = python
+	depends = python-gobject
+	depends = gtk3
+	depends = python-cairo
+	depends = python-psutil
+	depends = iproute2
+	depends = hicolor-icon-theme
+	optdepends = networkmanager: Wi-Fi details
+	optdepends = polkit: Clear RAM button
+	optdepends = iputils: latency to 1.1.1.1
+	source = jinn-system-monitor-1.0.0.tar.gz::https://github.com/th3n00bc0d3r/Jinn-System-Monitor/archive/refs/tags/v1.0.0.tar.gz
+	sha256sums = 1ac53fe7729e71ed19be1913839bbc0e0a8e932975268d71bb1d7bcbf6db139e
+
+pkgname = jinn-system-monitor
