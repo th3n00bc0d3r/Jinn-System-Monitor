@@ -51,25 +51,28 @@ To free memory an app is *really* using, close that app with the ✕ button in t
 
 ## Install
 
-Packages for **Fedora, Debian/Ubuntu and Arch** are attached to each
+Packages for **Fedora, Debian/Ubuntu and Arch** are also attached to each
 [GitHub release](https://github.com/th3n00bc0d3r/Jinn-System-Monitor/releases/latest).
 They pull in everything they need (xfce4-genmon-plugin, Python GTK bindings, psutil).
 
-**Fedora**
+**Fedora** (COPR)
 ```bash
-sudo dnf install https://github.com/th3n00bc0d3r/Jinn-System-Monitor/releases/download/v1.0.0/jinn-system-monitor-1.0.0-1.fc45.noarch.rpm
+sudo dnf copr enable th3n00bc0d3r/jinn-system-monitor
+sudo dnf install jinn-system-monitor
+```
+
+**Arch / Manjaro / EndeavourOS** (signed pacman repo)
+```bash
+curl -s https://th3n00bc0d3r.github.io/Jinn-System-Monitor/key.asc | sudo pacman-key --add -
+sudo pacman-key --lsign-key 2067C89A3FA3BC4E207D24E5937FFFCAE15F157A
+printf '\n[jinn]\nServer = https://th3n00bc0d3r.github.io/Jinn-System-Monitor/arch\n' | sudo tee -a /etc/pacman.conf
+sudo pacman -Sy jinn-system-monitor
 ```
 
 **Debian / Ubuntu / Mint**
 ```bash
 wget https://github.com/th3n00bc0d3r/Jinn-System-Monitor/releases/download/v1.0.0/jinn-system-monitor_1.0.0-1_all.deb
 sudo apt install ./jinn-system-monitor_1.0.0-1_all.deb
-```
-
-**Arch / Manjaro / EndeavourOS**
-```bash
-wget https://github.com/th3n00bc0d3r/Jinn-System-Monitor/releases/download/v1.0.0/jinn-system-monitor-1.0.0-1-any.pkg.tar.zst
-sudo pacman -U jinn-system-monitor-1.0.0-1-any.pkg.tar.zst
 ```
 
 ### Then add the widgets to your panel
@@ -111,6 +114,7 @@ From source: `./uninstall.sh`.
 
 `packaging/build.sh` builds the source tarball, `.rpm`, `.deb` and Arch package into `dist/`
 (the `.deb` and Arch package are built in podman containers). The packaging files are in `packaging/`.
+`packaging/publish-arch-repo.sh` signs the Arch package and updates the pacman repo on the `gh-pages` branch.
 
 ## Privacy
 
