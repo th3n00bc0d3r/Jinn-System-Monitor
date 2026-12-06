@@ -1,13 +1,15 @@
 #!/usr/bin/python3 -I
 """Jinn System Monitor: CPU / RAM / Network popups for the Xfce panel.
+Run `jinn-sysmon-setup` once to add the widgets to your panel.
 https://github.com/th3n00bc0d3r/Jinn-System-Monitor  (MIT licence)
 
-    jinn-sysmon-popup.py cpu   live CPU graph, per-thread bars, frequency/temp/load, top processes
-    jinn-sysmon-popup.py ram   pie chart of what is using memory, close heavy apps, Clear RAM
-    jinn-sysmon-popup.py net   live down/up graph, Wi-Fi + addresses + public IP, Flush DNS
+    jinn-sysmon-popup cpu   live CPU graph, per-thread bars, frequency/temp/load, top processes
+    jinn-sysmon-popup ram   pie chart of what is using memory, close heavy apps, Clear RAM
+    jinn-sysmon-popup net   live down/up graph, Wi-Fi + addresses + public IP, Flush DNS
 
 Click the same panel widget again, press Esc or click elsewhere to close.
 Clicking a different widget while one is open switches to it."""
+__version__ = "1.0.0"
 import json, math, os, re, signal, subprocess, sys, threading, time, urllib.request
 from collections import deque
 

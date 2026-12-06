@@ -1,12 +1,12 @@
 #!/bin/bash
 # Jinn System Monitor: panel widgets for xfce4-genmon-plugin.
 # https://github.com/th3n00bc0d3r/Jinn-System-Monitor  (MIT licence)
-# Usage: jinn-sysmon-panel.sh cpu|ram|net   (one genmon plugin each; clicking opens jinn-sysmon-popup.py)
+# Usage: jinn-sysmon-panel cpu|ram|net   (one genmon plugin each; clicking opens jinn-sysmon-popup)
 # Each run also appends a sample to $XDG_RUNTIME_DIR/sysmon/<mode>.hist so the popup's
 # graph already has history when it opens.
 MODE=${1:-cpu}
 RUN="${XDG_RUNTIME_DIR:-/tmp}/sysmon"; mkdir -p "$RUN"
-POP="$(dirname "$(readlink -f "$0")")/jinn-sysmon-popup.py $MODE"
+POP="$(dirname "$(readlink -f "$0")")/jinn-sysmon-popup $MODE"
 STATE="$RUN/$MODE.state"
 HIST="$RUN/$MODE.hist"
 now=$(date +%s%N)

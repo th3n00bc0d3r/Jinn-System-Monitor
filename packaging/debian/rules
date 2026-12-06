@@ -1,0 +1,8 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_install:
+	$(MAKE) install DESTDIR=$(CURDIR)/debian/jinn-system-monitor PREFIX=/usr
+	rm -rf $(CURDIR)/debian/jinn-system-monitor/usr/share/licenses \
+	       $(CURDIR)/debian/jinn-system-monitor/usr/share/doc/jinn-system-monitor/README.md

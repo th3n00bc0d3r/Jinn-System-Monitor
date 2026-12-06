@@ -1,0 +1,9 @@
+post_install() {
+  echo ">> Run 'jinn-sysmon-setup' (as your normal user) to add the widgets to your Xfce panel."
+}
+post_upgrade() {
+  echo ">> If the widgets look out of date, run 'jinn-sysmon-setup' again."
+}
+pre_remove() {
+  echo ">> Run 'jinn-sysmon-setup --remove' first to take the widgets off your panel."
+}
