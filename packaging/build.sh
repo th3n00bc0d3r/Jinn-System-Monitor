@@ -29,7 +29,7 @@ for w in "${WHAT[@]}"; do
     ;;
   deb)
     podman run --rm -v "$DIST:/dist:Z" docker.io/library/debian:stable bash -euc "
-      apt-get update -qq >/dev/null && apt-get install -y -qq --no-install-recommends debhelper devscripts >/dev/null
+      apt-get update -qq >/dev/null && apt-get install -y -qq --no-install-recommends build-essential debhelper devscripts lintian >/dev/null
       mkdir /b && cd /b && cp /dist/$TOP.tar.gz ${NAME}_$VER.orig.tar.gz && tar xf ${NAME}_$VER.orig.tar.gz
       cd $TOP && cp -r packaging/debian debian
       dpkg-buildpackage -us -uc -b >/dev/null && cd .. && cp *.deb /dist/ && lintian --no-tag-display-limit *.deb 2>/dev/null || true

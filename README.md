@@ -49,45 +49,68 @@ Linux uses spare RAM as disk cache and gives it back as soon as an app needs it,
 Your apps keep running. The cache fills up again as you use the system, so the effect is mostly cosmetic.
 To free memory an app is *really* using, close that app with the ✕ button in the list.
 
-## Requirements
+## Install
 
-- Xfce 4.16+ with **xfce4-genmon-plugin**
-- Python 3 with GTK 3 (PyGObject), pycairo and psutil
-- Optional: NetworkManager (`nmcli`, for Wi-Fi details), systemd-resolved (`resolvectl`, for DNS and Flush DNS),
-  polkit (`pkexec`, for Clear RAM), `ping`
+Packages for **Fedora, Debian/Ubuntu and Arch** are attached to each
+[GitHub release](https://github.com/th3n00bc0d3r/Jinn-System-Monitor/releases/latest).
+They pull in everything they need (xfce4-genmon-plugin, Python GTK bindings, psutil).
 
+**Fedora**
 ```bash
-# Fedora
-sudo dnf install xfce4-genmon-plugin python3-gobject python3-cairo python3-psutil
-# Debian / Ubuntu / Mint
-sudo apt install xfce4-genmon-plugin python3-gi python3-gi-cairo gir1.2-gtk-3.0 python3-psutil
-# Arch / Manjaro
-sudo pacman -S xfce4-genmon-plugin python-gobject python-cairo python-psutil
+sudo dnf install https://github.com/th3n00bc0d3r/Jinn-System-Monitor/releases/download/v1.0.0/jinn-system-monitor-1.0.0-1.fc45.noarch.rpm
 ```
 
-## Install
+**Debian / Ubuntu / Mint**
+```bash
+wget https://github.com/th3n00bc0d3r/Jinn-System-Monitor/releases/download/v1.0.0/jinn-system-monitor_1.0.0-1_all.deb
+sudo apt install ./jinn-system-monitor_1.0.0-1_all.deb
+```
+
+**Arch / Manjaro / EndeavourOS**
+```bash
+wget https://github.com/th3n00bc0d3r/Jinn-System-Monitor/releases/download/v1.0.0/jinn-system-monitor-1.0.0-1-any.pkg.tar.zst
+sudo pacman -U jinn-system-monitor-1.0.0-1-any.pkg.tar.zst
+```
+
+### Then add the widgets to your panel
+
+Run this once, as your normal user (not with sudo):
+
+```bash
+jinn-sysmon-setup
+```
+
+It adds the CPU, RAM and Network widgets to your first panel, just before the notification area, and restarts
+the panel for a moment. Your panel settings are backed up to `~/.local/share/jinn-sysmon/` first.
+Use `jinn-sysmon-setup --panel 2` to pick another panel. Running it again is safe: it never adds the widgets twice.
+
+### From source
+
+Requirements: Xfce 4.16+ with **xfce4-genmon-plugin**, and Python 3 with GTK 3 (PyGObject), pycairo and psutil.
+Optional: NetworkManager (`nmcli`, Wi-Fi details), systemd-resolved (`resolvectl`, DNS and Flush DNS),
+polkit (`pkexec`, Clear RAM) and `ping`.
 
 ```bash
 git clone https://github.com/th3n00bc0d3r/Jinn-System-Monitor.git
 cd Jinn-System-Monitor
-./install.sh
+./install.sh          # installs to ~/.local (no root) and runs jinn-sysmon-setup
 ```
 
-The installer copies the files to `~/.local/bin` and the icons to `~/.local/share/icons`, then adds the three widgets
-to your first panel, just before the notification area. It restarts the panel for a moment and saves a backup of your
-panel settings to `~/.local/share/jinn-sysmon/`. You don't need root.
-
-- `./install.sh --panel 2`: put the widgets on panel 2
-- `./install.sh --no-panel`: install the files only. Then add three **Generic Monitor** items yourself, with commands
-  `~/.local/bin/jinn-sysmon-panel.sh cpu`, `… ram` and `… net`, a period of 2 s, and the label turned off.
-
-Run `./install.sh` again to update; it never adds the widgets twice.
+Or system-wide: `sudo make install`, then `jinn-sysmon-setup`.
 
 ## Uninstall
 
 ```bash
-./uninstall.sh
+jinn-sysmon-setup --remove       # take the widgets off the panel
+sudo dnf remove jinn-system-monitor   # or: sudo apt remove … / sudo pacman -R …
 ```
+
+From source: `./uninstall.sh`.
+
+## Building packages
+
+`packaging/build.sh` builds the source tarball, `.rpm`, `.deb` and Arch package into `dist/`
+(the `.deb` and Arch package are built in podman containers). The packaging files are in `packaging/`.
 
 ## Privacy
 
@@ -97,7 +120,7 @@ Nothing else leaves your machine.
 
 ## Tips
 
-- `SYSMON_STAY=1 jinn-sysmon-popup.py ram` keeps a popup open when it loses focus (handy for testing).
+- `SYSMON_STAY=1 jinn-sysmon-popup ram` keeps a popup open when it loses focus (handy for testing).
 - `SYSMON_DEMO=1` replaces your real addresses with example ones (useful for screenshots).
 - Change Generic Monitor settings through the panel's own dialog. If you edit them with `xfconf-query`, stop the panel
   first (`xfce4-panel -q`), or the plugin writes its old values back.
